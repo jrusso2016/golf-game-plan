@@ -71,6 +71,10 @@ Pick scores and optional putts from dropdowns, or tap Log to open the Add Score 
 
 Yes, Golf Game Plan (golfmathsucks.com, also called Golf Math Sucks) is free and needs no login or account. Your clubs, notes, scores, and saved rounds are stored in your browser on your own device, and you can export a full backup file anytime. Optional crew tools (card reading, voice scoring, ask the caddie, round recaps, shared live rounds, and cloud backup) use a crew passcode and send only what each tool needs. It works in iPhone Safari and on desktop. After your first visit it opens with no signal, and there is an offline single-file copy too.
 
+### Does it have GPS yardages?
+
+Yes. On the Hole tab, Show my yards uses your phone's GPS for live straight-line yards to the front, middle and back of the green. The greens are marked by golfers standing on them, so a green nobody has marked yet shows no yards.
+
 ## Links
 
 - [Golf Game Plan home](https://golfmathsucks.com/)

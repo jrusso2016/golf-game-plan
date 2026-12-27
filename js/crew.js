@@ -86,6 +86,13 @@
     host.querySelector("details").addEventListener("toggle", function (e) { caddie.open = e.target.open; });
   }
 
+  /* Open the caddie with the GPS yards filled in. */
+  function askFrom(yards) {
+    caddie.distance = String(yards); caddie.open = true; caddie.msg = ""; caddie.answer = null;
+    drawCaddie();
+    $("caddieCard").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function askCaddie() {
     var yards = Number(caddie.distance);
     if (!(yards >= 1 && yards <= 700)) { caddie.msg = "Enter the yards to your target, 1 to 700."; drawCaddie(); return; }
@@ -357,7 +364,7 @@
 
   window.GolfCrew = {
     startVoice: startVoice, stopVoice: stopVoice, cancelVoice: cancelVoice,
-    drawTools: drawTools, scoresChanged: scoresChanged,
+    askFrom: askFrom, drawTools: drawTools, scoresChanged: scoresChanged,
     roundSaved: function () { sendBackups(true).then(drawTools); }, roundDeleted: roundDeleted
   };
 

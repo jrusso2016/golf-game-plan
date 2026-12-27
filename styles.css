@@ -1037,3 +1037,19 @@ body.sm-open { overflow: hidden; }
 .live-code { font-size: 1.4rem; letter-spacing: 0.12em; color: var(--cobalt); }
 .x-dialog .sm-body > * { flex-shrink: 0; }
 .x-dialog .sm-body p { margin: 0; }
+
+/* ===================== GPS yards (v8) ===================== */
+.gps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.gps-head h2 { margin: 0; font-size: 1.1rem; }
+.gps-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; text-align: center; }
+.gps-num { display: flex; flex-direction: column; background: var(--ice-2); border-radius: 10px; padding: 8px 4px; }
+.gps-num span { font-weight: 700; color: var(--slate); }
+.gps-num strong { font-size: 2rem; line-height: 1.15; color: var(--navy); font-variant-numeric: tabular-nums; }
+.gps-middle { background: var(--ice); }
+.gps-middle strong { color: var(--cobalt); }
+.gps-status { margin: 8px 0; }
+.gps-status:empty { display: none; }
+.gps-mark { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
+.gps-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gps-btns .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px; padding: 6px 4px; }
+.gps-btns small { font-weight: 600; }

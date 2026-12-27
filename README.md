@@ -135,7 +135,18 @@ The app interface uses only shades of blue and neutral colors so it stays easy t
 | `GET /api/nearby-courses?lat=&lon=&radiusMiles=` or `?q=` | no | Courses near a point or place, merged with saved scorecards. The app adds `&map=saved` first, then asks the map servers from the phone, then from here |
 | `GET /api/courses?q=`, `GET /api/courses/:id` | no | Find or read a shared scorecard |
 | `POST /api/courses` | yes | Save a confirmed scorecard. 409 with `code: "exists"` if there is one; send `replaceId` to replace it |
+| `GET /api/greens/:courseId` | no | Marked front, middle and back spots for every hole |
+| `PUT /api/greens/:courseId/:hole` | yes | Mark one spot: `{spot, lat, lon, accuracyYards}`. 409 if it is over 100 yards from the other marks on that green |
+| `DELETE /api/greens/:courseId/:hole` | yes | Clear one green |
 | `POST /api/live-rounds/:code/entries` | yes | One phone's scores in a shared round |
+
+## GPS yards (version 8)
+
+- **Yards to the green** on the Hole tab shows live yards to the front, middle and back once you tap **Show my yards** and allow location. GPS and the screen stay on only while the Hole tab is showing, or until **Stop GPS**. Your position is never sent anywhere.
+- **Mark this green**: stand on the front edge, middle or back edge, hold still and tap. It averages about 6 seconds of readings and refuses anything rougher than 20 yards. A spot nobody marked says **Not marked**. It is never guessed.
+- Marks on built-in courses and shared scorecards are saved for everyone with the crew passcode. Without signal or the passcode they stay on the phone, and go out later. Marks on a course typed in on one phone stay on that phone.
+- The yards are straight-line, with no slope or wind, and are only as good as the phone's GPS.
+- Code: `js/gps.js`, `src/greens.js`, and the shared green rules in `js/osm.js`. The `green_marks` table is created on the first save, so an existing database needs no extra step.
 
 ## Notes
 

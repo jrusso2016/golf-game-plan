@@ -246,6 +246,7 @@
     if (course.courseNote) { $("courseNote").hidden = false; $("courseNote").textContent = course.courseNote; }
     else $("courseNote").hidden = true;
     if (window.GolfScoreUI) window.GolfScoreUI.renderHoleCard();
+    if (window.GolfGps) window.GolfGps.render();
   }
 
   /* ---------------- All 18 ---------------- */
@@ -739,6 +740,7 @@
     // Keep the course banner (and any course tagline) visible on every tab, including My Clubs.
     $("selectorCard").hidden = false;
     renderSelectors();
+    if (window.GolfGps) window.GolfGps.show(tab === "hole");
     if (tab === "hole") renderHole();
     if (tab === "all") renderAll();
     if (tab === "score" && window.GolfScoreUI) window.GolfScoreUI.renderScorecard();
@@ -961,6 +963,7 @@
   function showLanding(opts) {
     opts = opts || {};
     landingShown = true;
+    if (window.GolfGps) window.GolfGps.show(false);
     $("setupModal").hidden = true;
     $("plannerApp").hidden = true;
     $("landing").hidden = false;

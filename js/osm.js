@@ -20,6 +20,21 @@
       Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * 3958.7613 * Math.asin(Math.min(1, Math.sqrt(a)));
   }
+  function yardsBetween(lat1, lon1, lat2, lon2) { return milesBetween(lat1, lon1, lat2, lon2) * 1760; }
+
+  /* ---------------- green marks (used by js/gps.js and src/greens.js) ---------------- */
+  var GREEN_SPOTS = ["front", "middle", "back"];
+  var MAX_MARK_ACCURACY = 20;  // yards. A rougher GPS reading isn't worth saving.
+  var MAX_GREEN_SPREAD = 100;  // yards. Farther apart than this and one mark is on another green.
+  /* Yards to the farthest other mark on the same green when it is too far to be the same green, or 0. */
+  function farFromGreen(spot, others) {
+    var most = 0;
+    others.forEach(function (o) { most = Math.max(most, yardsBetween(spot.lat, spot.lon, o.lat, o.lon)); });
+    return most > MAX_GREEN_SPREAD ? Math.round(most) : 0;
+  }
+  function farMessage(yards, hole) {
+    return "That's " + yards + " yards from the other marks on hole " + hole + ", so it wasn't saved. Check you're on the right hole. If the old marks are wrong, clear this green first.";
+  }
   function round1(n) { return Math.round(n * 10) / 10; }
 
   function overpassQuery(lat, lon, radiusMiles) {
@@ -99,7 +114,9 @@
 
   var api = {
     ENDPOINTS: ENDPOINTS, MAX_RADIUS: MAX_RADIUS,
-    milesBetween: milesBetween, overpassQuery: overpassQuery, parseOverpass: parseOverpass,
+    milesBetween: milesBetween, yardsBetween: yardsBetween,
+    GREEN_SPOTS: GREEN_SPOTS, MAX_MARK_ACCURACY: MAX_MARK_ACCURACY, farFromGreen: farFromGreen, farMessage: farMessage,
+    overpassQuery: overpassQuery, parseOverpass: parseOverpass,
     nameKey: nameKey, sameName: sameName, merge: merge
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

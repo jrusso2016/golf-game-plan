@@ -11,10 +11,11 @@
  *   env.DB              D1
  *   env.CREW_PASSCODE   secret set in the dashboard (not in git)
  *
- * Public routes: /api/health, GET /api/nearby-courses, GET /api/courses.
+ * Public routes: /api/health, GET /api/nearby-courses, GET /api/courses, GET /api/greens.
  * Everything else needs the X-Crew-Passcode header.
  */
 import { getCourse, nearbyCourses, saveCourse, searchCourses } from "./community.js";
+import { clearGreen, getGreens, markGreen } from "./greens.js";
 
 const VERSION = "cf-v2";
 
@@ -81,6 +82,8 @@ async function routePublic(request, env, ctx, url, path) {
   if (path === "/api/courses") return searchCourses(env, url, helpers);
   const course = path.match(/^\/api\/courses\/([^/]+)$/);
   if (course) return getCourse(env, decodePart(course[1]), helpers);
+  const greens = path.match(/^\/api\/greens\/([^/]+)$/);
+  if (greens) return getGreens(env, decodePart(greens[1]), helpers);
   return null;
 }
 
@@ -92,6 +95,9 @@ async function routeApi(request, env, ctx, url, path) {
   const method = request.method;
 
   if (path === "/api/courses" && method === "POST") return saveCourse(request, env, ctx, helpers);
+  const green = path.match(/^\/api\/greens\/([^/]+)\/(\d{1,2})$/);
+  if (green && method === "PUT") return markGreen(request, env, decodePart(green[1]), green[2], helpers);
+  if (green && method === "DELETE") return clearGreen(env, decodePart(green[1]), green[2], helpers);
 
   if (path === "/api/recap" && method === "POST") return handleRecap(request, env);
   if (path === "/api/voice-score" && method === "POST") return handleVoiceScore(request, env, url);
@@ -740,5 +746,5 @@ function json(data, status) {
   });
 }
 
-/** Shared with community.js. */
+/** Shared with community.js and greens.js. */
 const helpers = { json, httpError, readJson, cleanText, requireDb, normalizeTees, normalizeHoleList };

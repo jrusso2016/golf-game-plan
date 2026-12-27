@@ -47,3 +47,14 @@ CREATE INDEX IF NOT EXISTS idx_community_courses_lat_lon
 
 CREATE INDEX IF NOT EXISTS idx_community_courses_name
   ON community_courses (name_key);
+
+CREATE TABLE IF NOT EXISTS green_marks (
+  course_id TEXT NOT NULL,
+  hole INTEGER NOT NULL,
+  spot TEXT NOT NULL,
+  lat REAL NOT NULL,
+  lon REAL NOT NULL,
+  accuracy_yards INTEGER,
+  updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (course_id, hole, spot)
+);

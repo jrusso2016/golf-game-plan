@@ -465,6 +465,7 @@
     <section id="viewHole" class="view">
       <div class="cond-row" id="condPills" aria-label="Playing condition"></div>
       <article class="card hole-card" id="holeCard"></article>
+      <section class="card gps-card" id="gpsCard" aria-label="GPS yards to the green"></section>
       <section class="card hole-score-card" id="holeScoreCard" aria-label="Hole score"></section>
       <section id="caddieCard" aria-label="Ask the caddie"></section>
       <p class="course-note" id="courseNote" hidden></p>
@@ -532,6 +533,7 @@
 <script src="js/finder.js"></script>
 <script src="js/scan.js"></script>
 <script src="js/crew.js"></script>
+<script src="js/gps.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(function () {});
 </script>
