@@ -2,11 +2,11 @@
  * Always tries the network first, so a new version shows up on the next visit with a connection.
  * Only touches this site's own pages. Never touches /api/ or any other website.
  */
-const CACHE = "golf-game-plan-v8-1";
+const CACHE = "golf-game-plan-v8-2";
 const CORE = [
   "/", "/styles.css", "/favicon.ico", "/assets/favicon-96.png", "/assets/icon-180.png", "/assets/icon-192.png",
   "/js/osm.js", "/js/courses.js", "/js/strategy.js", "/js/storage.js", "/js/scorecard.js", "/js/scoreui.js",
-  "/js/cloud.js", "/js/app.js", "/js/finder.js", "/js/scan.js", "/js/crew.js", "/js/gps.js",
+  "/js/cloud.js", "/js/app.js", "/js/finder.js", "/js/scan.js", "/js/crew.js", "/js/gps.js", "/js/radar.js", "/js/weather.js",
   "/assets/logos/blackwater.png", "/assets/logos/circlestone.png", "/assets/logos/francis-lake.png",
   "/assets/logos/gator-lakes.png", "/assets/logos/jefferson-cc.png", "/assets/logos/kinderlou.png",
   "/assets/logos/quitman.png", "/assets/logos/rocky-bayou.png", "/assets/logos/shalimar-pointe.png",

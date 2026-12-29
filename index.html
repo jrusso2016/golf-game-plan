@@ -459,6 +459,7 @@
       <label class="field"><span>Course</span><select id="courseSelect"></select></label>
       <label class="field"><span>Tee Box</span><select id="teeSelect"></select></label>
     </div>
+    <div class="storm-row"><button type="button" class="btn btn-outline btn-sm storm" id="stormBtn">See radar and lightning</button></div>
   </section>
 
   <main>
@@ -474,6 +475,12 @@
         <button type="button" class="btn btn-secondary" id="nextHole">Next ›</button>
       </div>
       <div class="jump-bar" id="jumpBar" aria-label="Jump to hole"></div>
+      <section class="card radar" id="radarCard" aria-label="Radar and lightning">
+        <div id="radar"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="radarGps">Use my location</button>
+        <p class="muted small" id="radarNote" role="status"></p>
+        <p class="muted small">Your location is rounded to about a mile and goes only to the weather services.</p>
+      </section>
     </section>
 
     <section id="viewAll" class="view" hidden>
@@ -534,6 +541,8 @@
 <script src="js/scan.js"></script>
 <script src="js/crew.js"></script>
 <script src="js/gps.js"></script>
+<script src="js/radar.js"></script>
+<script src="js/weather.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(function () {});
 </script>

@@ -203,6 +203,7 @@
     var hcp = course.hcp && course.hcp[h] ? course.hcp[h] : null;
 
     renderConditionPills($("condPills"));
+    if (window.GolfWeather) window.GolfWeather.update();
 
     var steps = (plan.steps || []).map(function (s, i) {
       return '<li><span class="step-num">' + (i + 1) + '</span><div><span class="step-label">' + esc(s.label) + '</span><span class="step-text">' + esc(s.text) + "</span></div></li>";

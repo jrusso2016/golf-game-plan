@@ -148,6 +148,16 @@ The app interface uses only shades of blue and neutral colors so it stays easy t
 - The yards are straight-line, with no slope or wind, and are only as good as the phone's GPS.
 - Code: `js/gps.js`, `src/greens.js`, and the shared green rules in `js/osm.js`. The `green_marks` table is created on the first save, so an existing database needs no extra step.
 
+## Radar and lightning (version 9)
+
+A card at the bottom of the Hole tab shows live radar, recent lightning, weather alerts and the chance of thunderstorms. The button under the course name shows the chance (or a warning) and jumps to it.
+
+- Built-in courses center on their town, because the app has no exact position for them. Shared scorecards center on the course. **Use my location** centers on the phone, rounded to about a mile.
+- Rain is drawn in five shades of blue, light to dark, and lightning as bolts.
+- The lightning map runs 15 to 30 minutes behind and can miss strikes, so it never says a course is safe.
+- Needs a signal. Nothing old is shown.
+- Code: `js/weather.js`, and `js/radar.js`, which is shared with the two Picked apps. The `site-manager` README lists the data sources. Change both copies together.
+
 ## Notes
 
 - Yardages come from scorecards and can change. Confirm current yardages at the course.

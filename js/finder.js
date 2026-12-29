@@ -4,7 +4,7 @@
   var Cloud = window.GolfCloud, OSM = window.GolfOSM, App = window.GolfApp;
   var esc = Cloud.esc;
 
-  // Town centers for the built-in courses. Only used to avoid matching a same-named course in another state.
+  // Town centers for the built-in courses. Used to avoid matching a same-named course in another state, and to center the radar.
   var TOWNS = {
     "stone-creek": [30.833, -83.279], "kinderlou-forest": [30.833, -83.279], "quitman-cc": [30.785, -83.560],
     "moody-quiet-pines": [30.968, -83.193], "francis-lake": [30.685, -83.187], "circlestone-adel": [31.137, -83.424],
@@ -127,6 +127,7 @@
     };
     if ((c.handicaps || []).some(function (h) { return h != null; })) out.hcp = c.handicaps.slice();
     if (Object.keys(info).length) out.teeInfo = info;
+    if (c.lat != null && c.lon != null) { out.lat = Number(c.lat); out.lon = Number(c.lon); out.approx = Boolean(c.approx); } // for the radar
     return out;
   }
 
@@ -224,6 +225,7 @@
   }
 
   window.GolfFinder = {
+    townOf: function (id) { return TOWNS[id] || null; },
     mount: mount, toLocalCourse: toLocalCourse,
     /* After a card is saved, show it as ready in the current results. */
     markSaved: function (course) {
